@@ -7,12 +7,14 @@ My machines for the teenage engineering OP-XY, built on the [Open-XY SDK](https:
 | [toro](machines/toro) | Synth | Two oscillators, a wavefolder, a resonant low-pass and APHX drift; a field of stacked slabs on screen |
 | [theseus](machines/theseus) | Synth (drum voice) | A DFAM-style percussion voice where the note picks the drum; the kit as a tower on screen |
 | [meikyu](machines/meikyu) | Player | The self-corrupting shift register as a phrase player (SDK 1.8) |
+| [loom](machines/loom) | Synth | Four oscillators moved by four sources through a pin matrix, after Cyma Forma's ALT: each encoder is a source, Shift + it is where it's pinned |
 
 The screens are designed with [operator-design](https://github.com/thoughtgrain/operator-design), my OP-XY screen guidelines and their MCP server, which is a submodule here (see [Designing screens](#designing-screens)).
 
 - **toro**: the two-oscillator wavefolder synth, with APHX. On the XY its screen is a field of stacked isometric slabs whose heights are a small model of the voice.
 - **theseus**: the DFAM-style percussion voice. On the XY its screen is the kit stacked into a tower, kick to hi-hat, and the drum that's hit jumps and lights.
 - **meikyu**: the shift register as a note player (phrase mode), on SDK 1.8, the release that added players. See [What about meikyu?](#what-about-meikyu).
+- **loom**: new on the XY, not a port. ALT's pin matrix on four encoders: turning one sets how much its source moves, Shift and the same encoder choose which of 128 pin patterns it holds. Its screen is still to be designed.
 
 ![toro on the XY: the field at rest, hollow cubes where the wave is quiet, the Res row lit](docs/toro_blocks_rest.png)
 
