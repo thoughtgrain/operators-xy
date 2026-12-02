@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="220" viewBox="0 0 480 220">
+<g id="preview_canvas"><rect x="0" y="0" width="480" height="220" fill="#000000" stroke="none"/></g>
+<g id="preview_header">
+<rect x="0" y="0" width="60" height="20" fill="#000000" stroke="none"/>
+<rect x="60" y="0" width="60" height="20" fill="#323232" stroke="none"/>
+<rect x="120" y="0" width="60" height="20" fill="#4B4B4B" stroke="none"/>
+<rect x="180" y="0" width="60" height="20" fill="#646464" stroke="none"/>
+<rect x="240" y="0" width="60" height="20" fill="#7D7D7D" stroke="none"/>
+<rect x="300" y="0" width="60" height="20" fill="#969696" stroke="none"/>
+<rect x="360" y="0" width="60" height="20" fill="#AFAFAF" stroke="none"/>
+<rect x="420" y="0" width="60" height="20" fill="#CDCDCD" stroke="none"/>
+<text transform="matrix(1 0 0 1 5 10)" fill="#CBCBCB" stroke="none" font-family="UniversNextPro-Light" font-size="10px">lfo 1</text>
+<text transform="matrix(1 0 0 1 65 17.44)" fill="#CBCBCB" stroke="none" font-family="UniversNextPro-Light" font-size="20px">0</text>
+<text transform="matrix(1 0 0 1 5 33)" fill="#5A5A5A" stroke="none" font-family="UniversNextPro-Light" font-size="10px">speed 1</text>
+<text transform="matrix(1 0 0 1 65 33)" fill="#707070" stroke="none" font-family="UniversNextPro-Light" font-size="13px">50</text>
+<text transform="matrix(1 0 0 1 125 10)" fill="#CBCBCB" stroke="none" font-family="UniversNextPro-Light" font-size="10px">lfo 2</text>
+<text transform="matrix(1 0 0 1 185 17.44)" fill="#CBCBCB" stroke="none" font-family="UniversNextPro-Light" font-size="20px">0</text>
+<text transform="matrix(1 0 0 1 125 33)" fill="#5A5A5A" stroke="none" font-family="UniversNextPro-Light" font-size="10px">speed 2</text>
+<text transform="matrix(1 0 0 1 185 33)" fill="#707070" stroke="none" font-family="UniversNextPro-Light" font-size="13px">60</text>
+<text transform="matrix(1 0 0 1 245 10)" fill="#000000" stroke="none" font-family="UniversNextPro-Light" font-size="10px">random</text>
+<text transform="matrix(1 0 0 1 305 17.44)" fill="#000000" stroke="none" font-family="UniversNextPro-Light" font-size="20px">0</text>
+<text transform="matrix(1 0 0 1 245 33)" fill="#5A5A5A" stroke="none" font-family="UniversNextPro-Light" font-size="10px">rnd rate</text>
+<text transform="matrix(1 0 0 1 305 33)" fill="#707070" stroke="none" font-family="UniversNextPro-Light" font-size="13px">45</text>
+<text transform="matrix(1 0 0 1 365 10)" fill="#000000" stroke="none" font-family="UniversNextPro-Light" font-size="10px">outline</text>
+<text transform="matrix(1 0 0 1 425 17.44)" fill="#000000" stroke="none" font-family="UniversNextPro-Light" font-size="20px">0</text>
+<text transform="matrix(1 0 0 1 365 33)" fill="#5A5A5A" stroke="none" font-family="UniversNextPro-Light" font-size="10px">release</text>
+<text transform="matrix(1 0 0 1 425 33)" fill="#707070" stroke="none" font-family="UniversNextPro-Light" font-size="13px">200ms</text>
+</g>
+<path id="loom_node_0" d="M 34.60 190.60 L 445.40 190.60 L 445.40 192.86 L 34.60 192.86 Z" fill="#000000" stroke="#7D7D7D" stroke-width="1.2"/>
+<path id="loom_node_1" d="M 34.60 140.14 L 445.40 140.14 L 445.40 142.41 L 34.60 142.41 Z" fill="#000000" stroke="#7D7D7D" stroke-width="1.2"/>
+<path id="loom_node_2" d="M 34.60 89.69 L 445.40 89.69 L 445.40 91.95 L 34.60 91.95 Z" fill="#000000" stroke="#CDCDCD" stroke-width="1.5"/>
+<path id="loom_node_3" d="M 35.10 216.89 L 35.10 191.73 L 34.10 191.73 L 34.10 216.89 Z" fill="#646464" stroke="#646464" stroke-width="0.25"/>
+<path id="loom_node_4" d="M 445.90 216.89 L 445.90 191.73 L 444.90 191.73 L 444.90 216.89 Z" fill="#646464" stroke="#646464" stroke-width="0.25"/>
+<path id="loom_node_5" d="M 57.50 40.00 L 57.50 218.00 L 58.50 218.00 L 58.50 40.00 Z" fill="#7D7D7D" stroke="#7D7D7D" stroke-width="0.25"/>
+<path id="loom_node_6" d="M 85.50 40.00 L 85.50 218.00 L 86.50 218.00 L 86.50 40.00 Z" fill="#7D7D7D" stroke="#7D7D7D" stroke-width="0.25"/>
+<path id="loom_node_7" d="M 113.50 40.00 L 113.50 218.00 L 114.50 218.00 L 114.50 40.00 Z" fill="#7D7D7D" stroke="#7D7D7D" stroke-width="0.25"/>
+<path id="loom_node_8" d="M 141.50 40.00 L 141.50 218.00 L 142.50 218.00 L 142.50 40.00 Z" fill="#7D7D7D" stroke="#7D7D7D" stroke-width="0.25"/>
+<path id="loom_node_9" d="M 169.50 40.00 L 169.50 218.00 L 170.50 218.00 L 170.50 40.00 Z" fill="#7D7D7D" stroke="#7D7D7D" stroke-width="0.25"/>
+<path id="loom_node_10" d="M 197.50 40.00 L 197.50 218.00 L 198.50 218.00 L 198.50 40.00 Z" fill="#7D7D7D" stroke="#7D7D7D" stroke-width="0.25"/>
+<path id="loom_node_11" d="M 225.50 40.00 L 225.50 218.00 L 226.50 218.00 L 226.50 40.00 Z" fill="#7D7D7D" stroke="#7D7D7D" stroke-width="0.25"/>
+<path id="loom_node_12" d="M 253.50 40.00 L 253.50 218.00 L 254.50 218.00 L 254.50 40.00 Z" fill="#7D7D7D" stroke="#7D7D7D" stroke-width="0.25"/>
+<path id="loom_node_13" d="M 281.50 40.00 L 281.50 218.00 L 282.50 218.00 L 282.50 40.00 Z" fill="#7D7D7D" stroke="#7D7D7D" stroke-width="0.25"/>
+<path id="loom_node_14" d="M 309.50 40.00 L 309.50 218.00 L 310.50 218.00 L 310.50 40.00 Z" fill="#7D7D7D" stroke="#7D7D7D" stroke-width="0.25"/>
+<path id="loom_node_15" d="M 337.50 40.00 L 337.50 218.00 L 338.50 218.00 L 338.50 40.00 Z" fill="#7D7D7D" stroke="#7D7D7D" stroke-width="0.25"/>
+<path id="loom_node_16" d="M 365.50 40.00 L 365.50 218.00 L 366.50 218.00 L 366.50 40.00 Z" fill="#7D7D7D" stroke="#7D7D7D" stroke-width="0.25"/>
+<path id="loom_node_17" d="M 393.50 40.00 L 393.50 218.00 L 394.50 218.00 L 394.50 40.00 Z" fill="#7D7D7D" stroke="#7D7D7D" stroke-width="0.25"/>
+<path id="loom_node_18" d="M 421.50 40.00 L 421.50 218.00 L 422.50 218.00 L 422.50 40.00 Z" fill="#7D7D7D" stroke="#7D7D7D" stroke-width="0.25"/>
+<path id="loom_node_19" d="M 35.10 166.44 L 35.10 141.28 L 34.10 141.28 L 34.10 166.44 Z" fill="#646464" stroke="#646464" stroke-width="0.25"/>
+<path id="loom_node_20" d="M 445.90 166.44 L 445.90 141.28 L 444.90 141.28 L 444.90 166.44 Z" fill="#646464" stroke="#646464" stroke-width="0.25"/>
+<path id="loom_node_21" d="M 35.10 115.98 L 35.10 90.82 L 34.10 90.82 L 34.10 115.98 Z" fill="#646464" stroke="#646464" stroke-width="0.25"/>
+<path id="loom_node_22" d="M 445.90 115.98 L 445.90 90.82 L 444.90 90.82 L 444.90 115.98 Z" fill="#646464" stroke="#646464" stroke-width="0.25"/>
+<path id="loom_node_23" d="M 15.90 40.00 L 15.90 218.00 L 16.90 218.00 L 16.90 40.00 Z" fill="#4B4B4B" stroke="#4B4B4B" stroke-width="0.25"/>
+<path id="loom_node_24" d="M 463.10 40.00 L 463.10 218.00 L 464.10 218.00 L 464.10 40.00 Z" fill="#4B4B4B" stroke="#4B4B4B" stroke-width="0.25"/>
+<path id="loom_node_25" d="M 34.60 218.00 L 34.60 215.76 L 445.40 215.76 L 445.40 218.00 Z" fill="#000000" stroke="#7D7D7D" stroke-width="1.2"/>
+<path id="loom_node_26" d="M 34.60 165.30 L 445.40 165.30 L 445.40 167.57 L 34.60 167.57 Z" fill="#000000" stroke="#7D7D7D" stroke-width="1.2"/>
+<path id="loom_node_27" d="M 34.60 114.85 L 445.40 114.85 L 445.40 117.11 L 34.60 117.11 Z" fill="#000000" stroke="#CDCDCD" stroke-width="1.5"/>
+</svg>

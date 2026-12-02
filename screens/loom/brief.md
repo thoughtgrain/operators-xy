@@ -115,7 +115,11 @@ passed (subject overlap ≤ 0.15 between any two).
 | v4 | P1 | cutaway section | the cloth cut through: fourteen hatched warp ends and four picks crossing over the ones they're pinned to | amounts: how high a pick rises; speeds: how its rise varies along the cloth; pins: which ends it crosses | closest to "material"; quiet at rest, picks overlap |
 | v5 | none | exploded view | the voice exploded along its axis with four pins above and leader lines to what each is pinned to | amounts: how far a pin comes down; speeds: its bob; pins: leader lines | shows the signal path; pins are small |
 
-Chosen: pending the owner's pick.
+Chosen: **v2, the frame loom in hidden-line 3D**, by the owner. Pass 02 (`passes/02-frames/`) draws it from five
+cameras and compositions to pick from: a steep plan, a diagonal section along the warp, a full-bleed isometric, a low
+centred view down the shed, and a front elevation. All five add the cloth already woven in front of the fell, where
+each source's pick wavers along the cloth by its amount and speed, so the speeds show in a still frame and not only as
+motion.
 
 ## 4 · Map and budget
 

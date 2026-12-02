@@ -3,7 +3,7 @@
   "category": "engine",
   "kind": "subject",
   "number": 1,
-  "state": "ready_for_pick",
+  "state": "selected",
   "created": "2026-12-02T13:52:44",
   "focus": "Loom is a pin matrix: four sources (LFO 1 triangle, LFO 2 square, Random steps, Outline note envelope) crossed with fourteen destinations (levels of four oscillators, pitch, spread, noise, three speeds, two filter cutoffs, echo time, arp). Encoder N = how much source N moves; Shift + encoder N = which pattern of pins it holds. After Cyma Forma ALT pin matrix.",
   "subject": null,
@@ -327,7 +327,30 @@
     "problems": [],
     "checked": "2026-12-02T13:56:49"
   },
-  "selection": null,
+  "selection": {
+    "variant": "v2",
+    "reason": "Owner picked v2, the frame loom in hidden-line 3D: the object in the name, drawn literally; four shafts (one per source) lift the warps (destinations) threaded through them.",
+    "chosenBy": "owner",
+    "at": "2026-12-02T14:17:57",
+    "angle": "the object in the machine's name, drawn literally and well",
+    "drawing_language": "hidden-line 3D",
+    "subject": "A small frame loom in three-quarter view: fourteen warp threads from the back beam to the front, four shafts hanging across them, one per source.",
+    "controls": [
+      "LFO 1: how high the front shaft lifts the warps threaded through it.",
+      "LFO 2: the same for the second shaft.",
+      "Random: the third shaft, lifting in uneven steps.",
+      "Outline: the back shaft, rising with each note.",
+      "Speed 1: how fast the front shaft rises and falls (motion only).",
+      "Speed 2: the second shaft's pace.",
+      "Rnd Rate: how often the third shaft jumps.",
+      "Release: how slowly the back shaft settles after a note.",
+      "Shift: Pins choose which warps pass through each shaft's heddle eyes; those warps lift into a bright shed."
+    ],
+    "reference": "library/meikyu-orrery (one camera, hidden-line), library/toro-blocks",
+    "pattern": "none",
+    "risks": "Speed only shows as motion; fourteen warps at this distance are close to the 3 px spacing limit.",
+    "frame": "screens/loom/passes/01-subject/v2/rest.svg"
+  },
   "preview": {
     "mode": "after-pick",
     "steps": [],

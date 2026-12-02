@@ -1,0 +1,154 @@
+{
+  "machine": "loom",
+  "category": "engine",
+  "kind": "frames",
+  "number": 2,
+  "state": "ready_for_pick",
+  "created": "2026-12-02T14:18:30",
+  "focus": null,
+  "subject": {
+    "variant": "v2",
+    "reason": "Owner picked v2, the frame loom in hidden-line 3D: the object in the name, drawn literally; four shafts (one per source) lift the warps (destinations) threaded through them.",
+    "chosenBy": "owner",
+    "at": "2026-12-02T14:17:57",
+    "angle": "the object in the machine's name, drawn literally and well",
+    "drawing_language": "hidden-line 3D",
+    "subject": "A small frame loom in three-quarter view: fourteen warp threads from the back beam to the front, four shafts hanging across them, one per source.",
+    "controls": [
+      "LFO 1: how high the front shaft lifts the warps threaded through it.",
+      "LFO 2: the same for the second shaft.",
+      "Random: the third shaft, lifting in uneven steps.",
+      "Outline: the back shaft, rising with each note.",
+      "Speed 1: how fast the front shaft rises and falls (motion only).",
+      "Speed 2: the second shaft's pace.",
+      "Rnd Rate: how often the third shaft jumps.",
+      "Release: how slowly the back shaft settles after a note.",
+      "Shift: Pins choose which warps pass through each shaft's heddle eyes; those warps lift into a bright shed."
+    ],
+    "reference": "library/meikyu-orrery (one camera, hidden-line), library/toro-blocks",
+    "pattern": "none",
+    "risks": "Speed only shows as motion; fourteen warps at this distance are close to the 3 px spacing limit.",
+    "frame": "screens/loom/passes/01-subject/v2/rest.svg"
+  },
+  "directions": [
+    {
+      "variant": "v1",
+      "composition": "column-affine (P7)",
+      "camera": "top-down plan",
+      "emphasis": "brightest element on the most-played control's part",
+      "brief": "column-affine (P7); top-down plan; brightest element on the most-played control's part."
+    },
+    {
+      "variant": "v2",
+      "composition": "off-axis diagonal",
+      "camera": "section cut",
+      "emphasis": "brightest element at the sound source",
+      "brief": "off-axis diagonal; section cut; brightest element at the sound source."
+    },
+    {
+      "variant": "v3",
+      "composition": "full-bleed field",
+      "camera": "three-quarter isometric",
+      "emphasis": "negative space carries the subject",
+      "brief": "full-bleed field; three-quarter isometric; negative space carries the subject."
+    },
+    {
+      "variant": "v4",
+      "composition": "centred hero",
+      "camera": "low angle",
+      "emphasis": "brightest element where the note lands",
+      "brief": "centred hero; low angle; brightest element where the note lands."
+    },
+    {
+      "variant": "v5",
+      "composition": "low horizon",
+      "camera": "front elevation",
+      "emphasis": "density gradient carries the subject",
+      "brief": "low horizon; front elevation; density gradient carries the subject."
+    }
+  ],
+  "variants": [
+    {
+      "variant": "v1",
+      "frame": "screens/loom/passes/02-frames/v1/rest.svg"
+    },
+    {
+      "variant": "v2",
+      "frame": "screens/loom/passes/02-frames/v2/rest.svg"
+    },
+    {
+      "variant": "v3",
+      "frame": "screens/loom/passes/02-frames/v3/rest.svg"
+    },
+    {
+      "variant": "v4",
+      "frame": "screens/loom/passes/02-frames/v4/rest.svg"
+    },
+    {
+      "variant": "v5",
+      "frame": "screens/loom/passes/02-frames/v5/rest.svg"
+    }
+  ],
+  "uniqueness": {
+    "pairs": [
+      {
+        "pair": "v1–v2",
+        "bodyDiffPct": 30.14,
+        "ok": true
+      },
+      {
+        "pair": "v1–v3",
+        "bodyDiffPct": 31.56,
+        "ok": true
+      },
+      {
+        "pair": "v1–v4",
+        "bodyDiffPct": 26.93,
+        "ok": true
+      },
+      {
+        "pair": "v1–v5",
+        "bodyDiffPct": 24.53,
+        "ok": true
+      },
+      {
+        "pair": "v2–v3",
+        "bodyDiffPct": 32.98,
+        "ok": true
+      },
+      {
+        "pair": "v2–v4",
+        "bodyDiffPct": 26.7,
+        "ok": true
+      },
+      {
+        "pair": "v2–v5",
+        "bodyDiffPct": 26.27,
+        "ok": true
+      },
+      {
+        "pair": "v3–v4",
+        "bodyDiffPct": 29.53,
+        "ok": true
+      },
+      {
+        "pair": "v3–v5",
+        "bodyDiffPct": 28.54,
+        "ok": true
+      },
+      {
+        "pair": "v4–v5",
+        "bodyDiffPct": 22.75,
+        "ok": true
+      }
+    ],
+    "problems": [],
+    "checked": "2026-12-02T14:20:44"
+  },
+  "selection": null,
+  "preview": {
+    "mode": "after-pick",
+    "steps": [],
+    "set": "this pass"
+  }
+}
