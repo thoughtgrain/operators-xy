@@ -1,0 +1,20 @@
+{
+  "variant": "v4",
+  "angle": "the material the sound acts on, seen close",
+  "drawing_language": "cutaway section",
+  "subject": "The cloth cut through: fourteen warp ends in section, hatched, and four picks weaving across them, rising over the ends they're pinned to.",
+  "controls": [
+    "LFO 1: how high the front pick rises over its pinned ends.",
+    "LFO 2: the second pick's rise.",
+    "Random: the third pick's rise, uneven end to end.",
+    "Outline: the back pick's rise, swelling with each note.",
+    "Speed 1: how the front pick's rise varies from end to end (its wave laid across the cloth).",
+    "Speed 2: the same for the second pick.",
+    "Rnd Rate: how often the third pick's height changes along the cloth.",
+    "Release: how far along the cloth the back pick stays raised.",
+    "Shift: Pins choose which ends each pick crosses over; those ends' cut faces brighten."
+  ],
+  "reference": "opxy/reference/field-and-figure.jpg, library/toro-blocks (hatching)",
+  "pattern": "P1",
+  "risks": "The four picks share one band and overlap where they cross the same end; the rest frame is quiet."
+}

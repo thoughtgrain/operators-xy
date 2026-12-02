@@ -1,0 +1,6 @@
+{
+  "schema": 1,
+  "sdk": "1.24",
+  "kind": "synth",
+  "description": "Four oscillators moved by four sources through a pin matrix: an encoder sets how much a source moves, Shift and it where it's pinned."
+}

@@ -1,0 +1,20 @@
+{
+  "variant": "v1",
+  "angle": "one detail at large scale, the rest implied by the frame's edge",
+  "drawing_language": "detailed line art",
+  "subject": "Four threads, one per source, running through the reed's fourteen wires up close; a thread loops once round each wire it's pinned to.",
+  "controls": [
+    "LFO 1: how high its thread zigzags (a triangle); flat at 0.",
+    "LFO 2: how high its thread steps up and down (a square).",
+    "Random: how far its thread jumps between uneven steps.",
+    "Outline: how high its thread swells with each note.",
+    "Speed 1: the LFO 1 thread's wavelength, shorter as it speeds up.",
+    "Speed 2: the LFO 2 thread's wavelength.",
+    "Rnd Rate: how often the Random thread steps.",
+    "Release: how long the Outline thread's swell takes to fall back.",
+    "Shift: Pins 1..Pins Out choose the wires each thread loops round; the looped wires brighten."
+  ],
+  "reference": "library/toro-blocks (line weights), opxy/reference/field-and-figure.jpg",
+  "pattern": "P3",
+  "risks": "At rest it can read as a grid (a panel) until something is pinned; the wires must stay a hairline under the threads."
+}

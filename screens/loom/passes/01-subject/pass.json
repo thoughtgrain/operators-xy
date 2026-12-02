@@ -1,0 +1,336 @@
+{
+  "machine": "loom",
+  "category": "engine",
+  "kind": "subject",
+  "number": 1,
+  "state": "ready_for_pick",
+  "created": "2026-12-02T13:52:44",
+  "focus": "Loom is a pin matrix: four sources (LFO 1 triangle, LFO 2 square, Random steps, Outline note envelope) crossed with fourteen destinations (levels of four oscillators, pitch, spread, noise, three speeds, two filter cutoffs, echo time, arp). Encoder N = how much source N moves; Shift + encoder N = which pattern of pins it holds. After Cyma Forma ALT pin matrix.",
+  "subject": null,
+  "directions": [
+    {
+      "variant": "v1",
+      "angle": "one detail at large scale, the rest implied by the frame's edge",
+      "drawingLanguage": "detailed line art",
+      "inspiration": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P9",
+        "P10",
+        "P15"
+      ],
+      "brief": "Start from what loom is and does, not from a pattern. Your angle: one detail at large scale, the rest implied by the frame's edge. Way of drawing: detailed line art. Patterns that have worked for engine machines (P1, P2, P3, P4, P5, P6, P9, P10, P15) may inspire you, but don't copy their look: no orbits, surveys or orthographic plates unless this machine's idea is one."
+    },
+    {
+      "variant": "v2",
+      "angle": "the object in the machine's name, drawn literally and well",
+      "drawingLanguage": "hidden-line 3D",
+      "inspiration": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P9",
+        "P10",
+        "P15"
+      ],
+      "brief": "Start from what loom is and does, not from a pattern. Your angle: the object in the machine's name, drawn literally and well. Way of drawing: hidden-line 3D. Patterns that have worked for engine machines (P1, P2, P3, P4, P5, P6, P9, P10, P15) may inspire you, but don't copy their look: no orbits, surveys or orthographic plates unless this machine's idea is one."
+    },
+    {
+      "variant": "v3",
+      "angle": "the mechanism that makes it happen: the moving parts, the thing in the hand",
+      "drawingLanguage": "bold closed outlines",
+      "inspiration": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P9",
+        "P10",
+        "P15"
+      ],
+      "brief": "Start from what loom is and does, not from a pattern. Your angle: the mechanism that makes it happen: the moving parts, the thing in the hand. Way of drawing: bold closed outlines. Patterns that have worked for engine machines (P1, P2, P3, P4, P5, P6, P9, P10, P15) may inspire you, but don't copy their look: no orbits, surveys or orthographic plates unless this machine's idea is one."
+    },
+    {
+      "variant": "v4",
+      "angle": "the material the sound acts on, seen close",
+      "drawingLanguage": "cutaway section",
+      "inspiration": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P9",
+        "P10",
+        "P15"
+      ],
+      "brief": "Start from what loom is and does, not from a pattern. Your angle: the material the sound acts on, seen close. Way of drawing: cutaway section. Patterns that have worked for engine machines (P1, P2, P3, P4, P5, P6, P9, P10, P15) may inspire you, but don't copy their look: no orbits, surveys or orthographic plates unless this machine's idea is one."
+    },
+    {
+      "variant": "v5",
+      "angle": "one scene where this happens, with one subject in it",
+      "drawingLanguage": "exploded view",
+      "inspiration": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P9",
+        "P10",
+        "P15"
+      ],
+      "brief": "Start from what loom is and does, not from a pattern. Your angle: one scene where this happens, with one subject in it. Way of drawing: exploded view. Patterns that have worked for engine machines (P1, P2, P3, P4, P5, P6, P9, P10, P15) may inspire you, but don't copy their look: no orbits, surveys or orthographic plates unless this machine's idea is one."
+    }
+  ],
+  "variants": [
+    {
+      "variant": "v1",
+      "angle": "one detail at large scale, the rest implied by the frame's edge",
+      "drawing_language": "detailed line art",
+      "subject": "Four threads, one per source, running through the reed's fourteen wires up close; a thread loops once round each wire it's pinned to.",
+      "controls": [
+        "LFO 1: how high its thread zigzags (a triangle); flat at 0.",
+        "LFO 2: how high its thread steps up and down (a square).",
+        "Random: how far its thread jumps between uneven steps.",
+        "Outline: how high its thread swells with each note.",
+        "Speed 1: the LFO 1 thread's wavelength, shorter as it speeds up.",
+        "Speed 2: the LFO 2 thread's wavelength.",
+        "Rnd Rate: how often the Random thread steps.",
+        "Release: how long the Outline thread's swell takes to fall back.",
+        "Shift: Pins 1..Pins Out choose the wires each thread loops round; the looped wires brighten."
+      ],
+      "reference": "library/toro-blocks (line weights), opxy/reference/field-and-figure.jpg",
+      "pattern": "P3",
+      "risks": "At rest it can read as a grid (a panel) until something is pinned; the wires must stay a hairline under the threads.",
+      "frame": "screens/loom/passes/01-subject/v1/rest.svg"
+    },
+    {
+      "variant": "v2",
+      "angle": "the object in the machine's name, drawn literally and well",
+      "drawing_language": "hidden-line 3D",
+      "subject": "A small frame loom in three-quarter view: fourteen warp threads from the back beam to the front, four shafts hanging across them, one per source.",
+      "controls": [
+        "LFO 1: how high the front shaft lifts the warps threaded through it.",
+        "LFO 2: the same for the second shaft.",
+        "Random: the third shaft, lifting in uneven steps.",
+        "Outline: the back shaft, rising with each note.",
+        "Speed 1: how fast the front shaft rises and falls (motion only).",
+        "Speed 2: the second shaft's pace.",
+        "Rnd Rate: how often the third shaft jumps.",
+        "Release: how slowly the back shaft settles after a note.",
+        "Shift: Pins choose which warps pass through each shaft's heddle eyes; those warps lift into a bright shed."
+      ],
+      "reference": "library/meikyu-orrery (one camera, hidden-line), library/toro-blocks",
+      "pattern": "none",
+      "risks": "Speed only shows as motion; fourteen warps at this distance are close to the 3 px spacing limit.",
+      "frame": "screens/loom/passes/01-subject/v2/rest.svg"
+    },
+    {
+      "variant": "v3",
+      "angle": "the mechanism that makes it happen: the moving parts, the thing in the hand",
+      "drawing_language": "bold closed outlines",
+      "subject": "A dobby head in elevation: four cams on one shaft, one under each encoder, lifting four bars that carry pegs up into fourteen rails.",
+      "controls": [
+        "LFO 1: the size of the first cam's single point (a triangle lobe).",
+        "LFO 2: the second cam's two dwells (a square).",
+        "Random: the third cam's six uneven flats.",
+        "Outline: the fourth cam's long teardrop.",
+        "Speed 1: how fast the first cam turns (motion only).",
+        "Speed 2: the second cam's turn.",
+        "Rnd Rate: the third cam's turn.",
+        "Release: how long the fourth cam's tail is.",
+        "Shift: Pins place a peg on a source's bar under each rail it's pinned to; pegged rails ride up with the bar and brighten."
+      ],
+      "reference": "library/theseus-tower (bold primitives), opxy/reference/toro-ink-rest.jpg",
+      "pattern": "P1",
+      "risks": "Four bars stacked close; speeds only show while it moves.",
+      "frame": "screens/loom/passes/01-subject/v3/rest.svg"
+    },
+    {
+      "variant": "v4",
+      "angle": "the material the sound acts on, seen close",
+      "drawing_language": "cutaway section",
+      "subject": "The cloth cut through: fourteen warp ends in section, hatched, and four picks weaving across them, rising over the ends they're pinned to.",
+      "controls": [
+        "LFO 1: how high the front pick rises over its pinned ends.",
+        "LFO 2: the second pick's rise.",
+        "Random: the third pick's rise, uneven end to end.",
+        "Outline: the back pick's rise, swelling with each note.",
+        "Speed 1: how the front pick's rise varies from end to end (its wave laid across the cloth).",
+        "Speed 2: the same for the second pick.",
+        "Rnd Rate: how often the third pick's height changes along the cloth.",
+        "Release: how far along the cloth the back pick stays raised.",
+        "Shift: Pins choose which ends each pick crosses over; those ends' cut faces brighten."
+      ],
+      "reference": "opxy/reference/field-and-figure.jpg, library/toro-blocks (hatching)",
+      "pattern": "P1",
+      "risks": "The four picks share one band and overlap where they cross the same end; the rest frame is quiet.",
+      "frame": "screens/loom/passes/01-subject/v4/rest.svg"
+    },
+    {
+      "variant": "v5",
+      "angle": "one scene where this happens, with one subject in it",
+      "drawing_language": "exploded view",
+      "subject": "The voice exploded along its axis (oscillators, noise, two filters, echo, level), with four pins above, one per source, and leader lines down to the parts each is pinned to.",
+      "controls": [
+        "LFO 1: how far its pin comes down towards the voice, and how much it bobs.",
+        "LFO 2: the second pin.",
+        "Random: the third pin, jumping.",
+        "Outline: the fourth pin, dipping with each note.",
+        "Speed 1: how fast the first pin bobs (motion only).",
+        "Speed 2: the second pin's bob.",
+        "Rnd Rate: how often the third pin jumps.",
+        "Release: how slowly the fourth pin rises after a note.",
+        "Shift: Pins draw leader lines from a pin to each part it's pinned to; those parts brighten."
+      ],
+      "reference": "library/meikyu-orrery (one camera), opxy/reference/toro-ink-rest.jpg",
+      "pattern": "none",
+      "risks": "Speeds and Release only show as motion; the pins themselves are small; three sources can pin the same part.",
+      "frame": "screens/loom/passes/01-subject/v5/rest.svg"
+    }
+  ],
+  "uniqueness": {
+    "pairs": [
+      {
+        "pair": "v1–v2",
+        "sameAngle": false,
+        "sameLanguage": false,
+        "subjectOverlap": 0.14,
+        "ok": true
+      },
+      {
+        "pair": "v1–v3",
+        "sameAngle": false,
+        "sameLanguage": false,
+        "subjectOverlap": 0.07,
+        "ok": true
+      },
+      {
+        "pair": "v1–v4",
+        "sameAngle": false,
+        "sameLanguage": false,
+        "subjectOverlap": 0.15,
+        "ok": true
+      },
+      {
+        "pair": "v1–v5",
+        "sameAngle": false,
+        "sameLanguage": false,
+        "subjectOverlap": 0.1,
+        "ok": true
+      },
+      {
+        "pair": "v2–v3",
+        "sameAngle": false,
+        "sameLanguage": false,
+        "subjectOverlap": 0.07,
+        "ok": true
+      },
+      {
+        "pair": "v2–v4",
+        "sameAngle": false,
+        "sameLanguage": false,
+        "subjectOverlap": 0.14,
+        "ok": true
+      },
+      {
+        "pair": "v2–v5",
+        "sameAngle": false,
+        "sameLanguage": false,
+        "subjectOverlap": 0.06,
+        "ok": true
+      },
+      {
+        "pair": "v3–v4",
+        "sameAngle": false,
+        "sameLanguage": false,
+        "subjectOverlap": 0.07,
+        "ok": true
+      },
+      {
+        "pair": "v3–v5",
+        "sameAngle": false,
+        "sameLanguage": false,
+        "subjectOverlap": 0.03,
+        "ok": true
+      },
+      {
+        "pair": "v4–v5",
+        "sameAngle": false,
+        "sameLanguage": false,
+        "subjectOverlap": 0.06,
+        "ok": true
+      },
+      {
+        "pair": "v1–v2",
+        "bodyDiffPct": 21.85,
+        "ok": true
+      },
+      {
+        "pair": "v1–v3",
+        "bodyDiffPct": 20.81,
+        "ok": true
+      },
+      {
+        "pair": "v1–v4",
+        "bodyDiffPct": 18.6,
+        "ok": true
+      },
+      {
+        "pair": "v1–v5",
+        "bodyDiffPct": 13.93,
+        "ok": true
+      },
+      {
+        "pair": "v2–v3",
+        "bodyDiffPct": 20.97,
+        "ok": true
+      },
+      {
+        "pair": "v2–v4",
+        "bodyDiffPct": 19.32,
+        "ok": true
+      },
+      {
+        "pair": "v2–v5",
+        "bodyDiffPct": 14.3,
+        "ok": true
+      },
+      {
+        "pair": "v3–v4",
+        "bodyDiffPct": 18.17,
+        "ok": true
+      },
+      {
+        "pair": "v3–v5",
+        "bodyDiffPct": 13.23,
+        "ok": true
+      },
+      {
+        "pair": "v4–v5",
+        "bodyDiffPct": 10.85,
+        "ok": true
+      }
+    ],
+    "problems": [],
+    "checked": "2026-12-02T13:56:49"
+  },
+  "selection": null,
+  "preview": {
+    "mode": "after-pick",
+    "steps": [],
+    "set": "this pass"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "variant": "v5",
+  "angle": "one scene where this happens, with one subject in it",
+  "drawing_language": "exploded view",
+  "subject": "The voice exploded along its axis (oscillators, noise, two filters, echo, level), with four pins above, one per source, and leader lines down to the parts each is pinned to.",
+  "controls": [
+    "LFO 1: how far its pin comes down towards the voice, and how much it bobs.",
+    "LFO 2: the second pin.",
+    "Random: the third pin, jumping.",
+    "Outline: the fourth pin, dipping with each note.",
+    "Speed 1: how fast the first pin bobs (motion only).",
+    "Speed 2: the second pin's bob.",
+    "Rnd Rate: how often the third pin jumps.",
+    "Release: how slowly the fourth pin rises after a note.",
+    "Shift: Pins draw leader lines from a pin to each part it's pinned to; those parts brighten."
+  ],
+  "reference": "library/meikyu-orrery (one camera), opxy/reference/toro-ink-rest.jpg",
+  "pattern": "none",
+  "risks": "Speeds and Release only show as motion; the pins themselves are small; three sources can pin the same part."
+}

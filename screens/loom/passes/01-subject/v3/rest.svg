@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="220" viewBox="0 0 480 220">
+<g id="preview_canvas"><rect x="0" y="0" width="480" height="220" fill="#000000" stroke="none"/></g>
+<g id="preview_header">
+<rect x="0" y="0" width="60" height="20" fill="#000000" stroke="none"/>
+<rect x="60" y="0" width="60" height="20" fill="#323232" stroke="none"/>
+<rect x="120" y="0" width="60" height="20" fill="#4B4B4B" stroke="none"/>
+<rect x="180" y="0" width="60" height="20" fill="#646464" stroke="none"/>
+<rect x="240" y="0" width="60" height="20" fill="#7D7D7D" stroke="none"/>
+<rect x="300" y="0" width="60" height="20" fill="#969696" stroke="none"/>
+<rect x="360" y="0" width="60" height="20" fill="#AFAFAF" stroke="none"/>
+<rect x="420" y="0" width="60" height="20" fill="#CDCDCD" stroke="none"/>
+<text transform="matrix(1 0 0 1 5 10)" fill="#CBCBCB" stroke="none" font-family="UniversNextPro-Light" font-size="10px">lfo 1</text>
+<text transform="matrix(1 0 0 1 65 17.44)" fill="#CBCBCB" stroke="none" font-family="UniversNextPro-Light" font-size="20px">0</text>
+<text transform="matrix(1 0 0 1 5 33)" fill="#5A5A5A" stroke="none" font-family="UniversNextPro-Light" font-size="10px">speed 1</text>
+<text transform="matrix(1 0 0 1 65 33)" fill="#707070" stroke="none" font-family="UniversNextPro-Light" font-size="13px">50</text>
+<text transform="matrix(1 0 0 1 125 10)" fill="#CBCBCB" stroke="none" font-family="UniversNextPro-Light" font-size="10px">lfo 2</text>
+<text transform="matrix(1 0 0 1 185 17.44)" fill="#CBCBCB" stroke="none" font-family="UniversNextPro-Light" font-size="20px">0</text>
+<text transform="matrix(1 0 0 1 125 33)" fill="#5A5A5A" stroke="none" font-family="UniversNextPro-Light" font-size="10px">speed 2</text>
+<text transform="matrix(1 0 0 1 185 33)" fill="#707070" stroke="none" font-family="UniversNextPro-Light" font-size="13px">60</text>
+<text transform="matrix(1 0 0 1 245 10)" fill="#000000" stroke="none" font-family="UniversNextPro-Light" font-size="10px">random</text>
+<text transform="matrix(1 0 0 1 305 17.44)" fill="#000000" stroke="none" font-family="UniversNextPro-Light" font-size="20px">0</text>
+<text transform="matrix(1 0 0 1 245 33)" fill="#5A5A5A" stroke="none" font-family="UniversNextPro-Light" font-size="10px">rnd rate</text>
+<text transform="matrix(1 0 0 1 305 33)" fill="#707070" stroke="none" font-family="UniversNextPro-Light" font-size="13px">45</text>
+<text transform="matrix(1 0 0 1 365 10)" fill="#000000" stroke="none" font-family="UniversNextPro-Light" font-size="10px">outline</text>
+<text transform="matrix(1 0 0 1 425 17.44)" fill="#000000" stroke="none" font-family="UniversNextPro-Light" font-size="20px">0</text>
+<text transform="matrix(1 0 0 1 365 33)" fill="#5A5A5A" stroke="none" font-family="UniversNextPro-Light" font-size="10px">release</text>
+<text transform="matrix(1 0 0 1 425 33)" fill="#707070" stroke="none" font-family="UniversNextPro-Light" font-size="13px">200ms</text>
+</g>
+<path id="loom_node_0" d="M 8.00 182.00 L 472.00 182.00 L 472.00 186.00 L 8.00 186.00 Z" fill="#000000" stroke="#7D7D7D" stroke-width="1.0"/>
+<path id="loom_node_1" d="M 74.00 184.00 L 73.88 185.83 L 73.52 187.62 L 72.93 189.36 L 72.12 191.00 L 71.11 192.52 L 69.90 193.90 L 68.52 195.11 L 67.00 196.12 L 65.36 196.93 L 63.62 197.52 L 61.83 197.88 L 60.00 198.00 L 58.17 197.88 L 56.38 197.52 L 54.64 196.93 L 53.00 196.12 L 51.48 195.11 L 50.10 193.90 L 48.89 192.52 L 47.88 191.00 L 47.07 189.36 L 46.48 187.62 L 46.12 185.83 L 46.00 184.00 L 46.12 182.17 L 46.48 180.38 L 47.07 178.64 L 47.88 177.00 L 48.89 175.48 L 50.10 174.10 L 51.48 172.89 L 53.00 171.88 L 54.64 171.07 L 56.38 170.48 L 58.17 170.12 L 60.00 170.00 L 61.83 170.12 L 63.62 170.48 L 65.36 171.07 L 67.00 171.88 L 68.52 172.89 L 69.90 174.10 L 71.11 175.48 L 72.12 177.00 L 72.93 178.64 L 73.52 180.38 L 73.88 182.17 L 74.00 184.00 Z" fill="#000000" stroke="#969696" stroke-width="2.0"/>
+<path id="loom_node_2" d="M 62.91 184.06 L 62.63 185.23 L 61.99 186.11 L 61.07 186.70 L 60.00 186.90 L 58.93 186.70 L 58.01 186.11 L 57.37 185.23 L 57.09 184.06 L 55.92 184.36 L 56.29 185.74 L 57.19 186.98 L 58.49 187.81 L 60.00 188.10 L 61.51 187.81 L 62.81 186.98 L 63.71 185.74 L 64.08 184.36 Z" fill="#969696" stroke="#969696" stroke-width="0.25"/>
+<path id="loom_node_3" d="M 57.09 183.94 L 57.37 182.77 L 58.01 181.89 L 58.93 181.30 L 60.00 181.10 L 61.07 181.30 L 61.99 181.89 L 62.63 182.77 L 62.91 183.94 L 64.08 183.64 L 63.71 182.26 L 62.81 181.02 L 61.51 180.19 L 60.00 179.90 L 58.49 180.19 L 57.19 181.02 L 56.29 182.26 L 55.92 183.64 Z" fill="#969696" stroke="#969696" stroke-width="0.25"/>
+<path id="loom_node_4" d="M 57.50 129.00 L 62.50 129.00 L 62.50 169.00 L 57.50 169.00 Z" fill="#000000" stroke="#7D7D7D" stroke-width="1.0"/>
+<path id="loom_node_5" d="M 194.00 184.00 L 193.88 185.83 L 193.52 187.62 L 192.93 189.36 L 192.12 191.00 L 191.11 192.52 L 189.90 193.90 L 188.52 195.11 L 187.00 196.12 L 185.36 196.93 L 183.62 197.52 L 181.83 197.88 L 180.00 198.00 L 178.17 197.88 L 176.38 197.52 L 174.64 196.93 L 173.00 196.12 L 171.48 195.11 L 170.10 193.90 L 168.89 192.52 L 167.88 191.00 L 167.07 189.36 L 166.48 187.62 L 166.12 185.83 L 166.00 184.00 L 166.12 182.17 L 166.48 180.38 L 167.07 178.64 L 167.88 177.00 L 168.89 175.48 L 170.10 174.10 L 171.48 172.89 L 173.00 171.88 L 174.64 171.07 L 176.38 170.48 L 178.17 170.12 L 180.00 170.00 L 181.83 170.12 L 183.62 170.48 L 185.36 171.07 L 187.00 171.88 L 188.52 172.89 L 189.90 174.10 L 191.11 175.48 L 192.12 177.00 L 192.93 178.64 L 193.52 180.38 L 193.88 182.17 L 194.00 184.00 Z" fill="#000000" stroke="#969696" stroke-width="2.0"/>
+<path id="loom_node_6" d="M 182.91 184.06 L 182.63 185.23 L 181.99 186.11 L 181.07 186.70 L 180.00 186.90 L 178.93 186.70 L 178.01 186.11 L 177.37 185.23 L 177.09 184.06 L 175.92 184.36 L 176.29 185.74 L 177.19 186.98 L 178.49 187.81 L 180.00 188.10 L 181.51 187.81 L 182.81 186.98 L 183.71 185.74 L 184.08 184.36 Z" fill="#969696" stroke="#969696" stroke-width="0.25"/>
+<path id="loom_node_7" d="M 177.09 183.94 L 177.37 182.77 L 178.01 181.89 L 178.93 181.30 L 180.00 181.10 L 181.07 181.30 L 181.99 181.89 L 182.63 182.77 L 182.91 183.94 L 184.08 183.64 L 183.71 182.26 L 182.81 181.02 L 181.51 180.19 L 180.00 179.90 L 178.49 180.19 L 177.19 181.02 L 176.29 182.26 L 175.92 183.64 Z" fill="#969696" stroke="#969696" stroke-width="0.25"/>
+<path id="loom_node_8" d="M 177.50 139.00 L 182.50 139.00 L 182.50 169.00 L 177.50 169.00 Z" fill="#000000" stroke="#7D7D7D" stroke-width="1.0"/>
+<path id="loom_node_9" d="M 314.00 184.00 L 313.88 185.83 L 313.52 187.62 L 312.93 189.36 L 312.12 191.00 L 311.11 192.52 L 309.90 193.90 L 308.52 195.11 L 307.00 196.12 L 305.36 196.93 L 303.62 197.52 L 301.83 197.88 L 300.00 198.00 L 298.17 197.88 L 296.38 197.52 L 294.64 196.93 L 293.00 196.12 L 291.48 195.11 L 290.10 193.90 L 288.89 192.52 L 287.88 191.00 L 287.07 189.36 L 286.48 187.62 L 286.12 185.83 L 286.00 184.00 L 286.12 182.17 L 286.48 180.38 L 287.07 178.64 L 287.88 177.00 L 288.89 175.48 L 290.10 174.10 L 291.48 172.89 L 293.00 171.88 L 294.64 171.07 L 296.38 170.48 L 298.17 170.12 L 300.00 170.00 L 301.83 170.12 L 303.62 170.48 L 305.36 171.07 L 307.00 171.88 L 308.52 172.89 L 309.90 174.10 L 311.11 175.48 L 312.12 177.00 L 312.93 178.64 L 313.52 180.38 L 313.88 182.17 L 314.00 184.00 Z" fill="#000000" stroke="#969696" stroke-width="2.0"/>
+<path id="loom_node_10" d="M 302.91 184.06 L 302.63 185.23 L 301.99 186.11 L 301.07 186.70 L 300.00 186.90 L 298.93 186.70 L 298.01 186.11 L 297.37 185.23 L 297.09 184.06 L 295.92 184.36 L 296.29 185.74 L 297.19 186.98 L 298.49 187.81 L 300.00 188.10 L 301.51 187.81 L 302.81 186.98 L 303.71 185.74 L 304.08 184.36 Z" fill="#969696" stroke="#969696" stroke-width="0.25"/>
+<path id="loom_node_11" d="M 297.09 183.94 L 297.37 182.77 L 298.01 181.89 L 298.93 181.30 L 300.00 181.10 L 301.07 181.30 L 301.99 181.89 L 302.63 182.77 L 302.91 183.94 L 304.08 183.64 L 303.71 182.26 L 302.81 181.02 L 301.51 180.19 L 300.00 179.90 L 298.49 180.19 L 297.19 181.02 L 296.29 182.26 L 295.92 183.64 Z" fill="#969696" stroke="#969696" stroke-width="0.25"/>
+<path id="loom_node_12" d="M 297.50 149.00 L 302.50 149.00 L 302.50 169.00 L 297.50 169.00 Z" fill="#000000" stroke="#7D7D7D" stroke-width="1.0"/>
+<path id="loom_node_13" d="M 434.00 184.00 L 433.88 185.83 L 433.52 187.62 L 432.93 189.36 L 432.12 191.00 L 431.11 192.52 L 429.90 193.90 L 428.52 195.11 L 427.00 196.12 L 425.36 196.93 L 423.62 197.52 L 421.83 197.88 L 420.00 198.00 L 418.17 197.88 L 416.38 197.52 L 414.64 196.93 L 413.00 196.12 L 411.48 195.11 L 410.10 193.90 L 408.89 192.52 L 407.88 191.00 L 407.07 189.36 L 406.48 187.62 L 406.12 185.83 L 406.00 184.00 L 406.12 182.17 L 406.48 180.38 L 407.07 178.64 L 407.88 177.00 L 408.89 175.48 L 410.10 174.10 L 411.48 172.89 L 413.00 171.88 L 414.64 171.07 L 416.38 170.48 L 418.17 170.12 L 420.00 170.00 L 421.83 170.12 L 423.62 170.48 L 425.36 171.07 L 427.00 171.88 L 428.52 172.89 L 429.90 174.10 L 431.11 175.48 L 432.12 177.00 L 432.93 178.64 L 433.52 180.38 L 433.88 182.17 L 434.00 184.00 Z" fill="#000000" stroke="#969696" stroke-width="2.0"/>
+<path id="loom_node_14" d="M 422.91 184.06 L 422.63 185.23 L 421.99 186.11 L 421.07 186.70 L 420.00 186.90 L 418.93 186.70 L 418.01 186.11 L 417.37 185.23 L 417.09 184.06 L 415.92 184.36 L 416.29 185.74 L 417.19 186.98 L 418.49 187.81 L 420.00 188.10 L 421.51 187.81 L 422.81 186.98 L 423.71 185.74 L 424.08 184.36 Z" fill="#969696" stroke="#969696" stroke-width="0.25"/>
+<path id="loom_node_15" d="M 417.09 183.94 L 417.37 182.77 L 418.01 181.89 L 418.93 181.30 L 420.00 181.10 L 421.07 181.30 L 421.99 181.89 L 422.63 182.77 L 422.91 183.94 L 424.08 183.64 L 423.71 182.26 L 422.81 181.02 L 421.51 180.19 L 420.00 179.90 L 418.49 180.19 L 417.19 181.02 L 416.29 182.26 L 415.92 183.64 Z" fill="#969696" stroke="#969696" stroke-width="0.25"/>
+<path id="loom_node_16" d="M 417.50 159.00 L 422.50 159.00 L 422.50 169.00 L 417.50 169.00 Z" fill="#000000" stroke="#7D7D7D" stroke-width="1.0"/>
+<path id="loom_node_17" d="M 10.00 123.50 L 470.00 123.50 L 470.00 128.50 L 10.00 128.50 Z" fill="#000000" stroke="#AFAFAF" stroke-width="1.2"/>
+<path id="loom_node_18" d="M 10.00 133.50 L 470.00 133.50 L 470.00 138.50 L 10.00 138.50 Z" fill="#000000" stroke="#7D7D7D" stroke-width="1.2"/>
+<path id="loom_node_19" d="M 10.00 143.50 L 470.00 143.50 L 470.00 148.50 L 10.00 148.50 Z" fill="#000000" stroke="#7D7D7D" stroke-width="1.2"/>
+<path id="loom_node_20" d="M 10.00 153.50 L 470.00 153.50 L 470.00 158.50 L 10.00 158.50 Z" fill="#000000" stroke="#7D7D7D" stroke-width="1.2"/>
+<path id="loom_node_21" d="M 18.00 52.00 L 26.00 52.00 L 26.00 116.00 L 18.00 116.00 Z" fill="#000000" stroke="#646464" stroke-width="1.2"/>
+<path id="loom_node_22" d="M 51.50 52.00 L 59.50 52.00 L 59.50 116.00 L 51.50 116.00 Z" fill="#000000" stroke="#646464" stroke-width="1.2"/>
+<path id="loom_node_23" d="M 85.00 52.00 L 93.00 52.00 L 93.00 116.00 L 85.00 116.00 Z" fill="#000000" stroke="#646464" stroke-width="1.2"/>
+<path id="loom_node_24" d="M 118.50 52.00 L 126.50 52.00 L 126.50 116.00 L 118.50 116.00 Z" fill="#000000" stroke="#646464" stroke-width="1.2"/>
+<path id="loom_node_25" d="M 152.00 52.00 L 160.00 52.00 L 160.00 116.00 L 152.00 116.00 Z" fill="#000000" stroke="#646464" stroke-width="1.2"/>
+<path id="loom_node_26" d="M 185.50 52.00 L 193.50 52.00 L 193.50 116.00 L 185.50 116.00 Z" fill="#000000" stroke="#646464" stroke-width="1.2"/>
+<path id="loom_node_27" d="M 219.00 52.00 L 227.00 52.00 L 227.00 116.00 L 219.00 116.00 Z" fill="#000000" stroke="#646464" stroke-width="1.2"/>
+<path id="loom_node_28" d="M 252.50 52.00 L 260.50 52.00 L 260.50 116.00 L 252.50 116.00 Z" fill="#000000" stroke="#646464" stroke-width="1.2"/>
+<path id="loom_node_29" d="M 286.00 52.00 L 294.00 52.00 L 294.00 116.00 L 286.00 116.00 Z" fill="#000000" stroke="#646464" stroke-width="1.2"/>
+<path id="loom_node_30" d="M 319.50 52.00 L 327.50 52.00 L 327.50 116.00 L 319.50 116.00 Z" fill="#000000" stroke="#646464" stroke-width="1.2"/>
+<path id="loom_node_31" d="M 353.00 52.00 L 361.00 52.00 L 361.00 116.00 L 353.00 116.00 Z" fill="#000000" stroke="#646464" stroke-width="1.2"/>
+<path id="loom_node_32" d="M 386.50 52.00 L 394.50 52.00 L 394.50 116.00 L 386.50 116.00 Z" fill="#000000" stroke="#646464" stroke-width="1.2"/>
+<path id="loom_node_33" d="M 420.00 52.00 L 428.00 52.00 L 428.00 116.00 L 420.00 116.00 Z" fill="#000000" stroke="#646464" stroke-width="1.2"/>
+<path id="loom_node_34" d="M 453.50 52.00 L 461.50 52.00 L 461.50 116.00 L 453.50 116.00 Z" fill="#000000" stroke="#646464" stroke-width="1.2"/>
+</svg>

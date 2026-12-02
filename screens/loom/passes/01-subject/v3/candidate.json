@@ -1,0 +1,20 @@
+{
+  "variant": "v3",
+  "angle": "the mechanism that makes it happen: the moving parts, the thing in the hand",
+  "drawing_language": "bold closed outlines",
+  "subject": "A dobby head in elevation: four cams on one shaft, one under each encoder, lifting four bars that carry pegs up into fourteen rails.",
+  "controls": [
+    "LFO 1: the size of the first cam's single point (a triangle lobe).",
+    "LFO 2: the second cam's two dwells (a square).",
+    "Random: the third cam's six uneven flats.",
+    "Outline: the fourth cam's long teardrop.",
+    "Speed 1: how fast the first cam turns (motion only).",
+    "Speed 2: the second cam's turn.",
+    "Rnd Rate: the third cam's turn.",
+    "Release: how long the fourth cam's tail is.",
+    "Shift: Pins place a peg on a source's bar under each rail it's pinned to; pegged rails ride up with the bar and brighten."
+  ],
+  "reference": "library/theseus-tower (bold primitives), opxy/reference/toro-ink-rest.jpg",
+  "pattern": "P1",
+  "risks": "Four bars stacked close; speeds only show while it moves."
+}

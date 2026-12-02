@@ -1,0 +1,20 @@
+{
+  "variant": "v2",
+  "angle": "the object in the machine's name, drawn literally and well",
+  "drawing_language": "hidden-line 3D",
+  "subject": "A small frame loom in three-quarter view: fourteen warp threads from the back beam to the front, four shafts hanging across them, one per source.",
+  "controls": [
+    "LFO 1: how high the front shaft lifts the warps threaded through it.",
+    "LFO 2: the same for the second shaft.",
+    "Random: the third shaft, lifting in uneven steps.",
+    "Outline: the back shaft, rising with each note.",
+    "Speed 1: how fast the front shaft rises and falls (motion only).",
+    "Speed 2: the second shaft's pace.",
+    "Rnd Rate: how often the third shaft jumps.",
+    "Release: how slowly the back shaft settles after a note.",
+    "Shift: Pins choose which warps pass through each shaft's heddle eyes; those warps lift into a bright shed."
+  ],
+  "reference": "library/meikyu-orrery (one camera, hidden-line), library/toro-blocks",
+  "pattern": "none",
+  "risks": "Speed only shows as motion; fourteen warps at this distance are close to the 3 px spacing limit."
+}
