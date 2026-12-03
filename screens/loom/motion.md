@@ -34,6 +34,7 @@ A pick re-keys once per detent: its points change only when the control's value 
 | Trigger | Moves | Behaviour | Ends |
 | --- | --- | --- | --- |
 | note on | the reed | strikes: it jumps 2.4 units forward to beat against the fell, then eases back to its rest place over 0.15 s. The fell is nearer the camera, so its scale goes from 1× to about 1.5× and back, which also takes its outline from the light weight to the heavy one for the beat | restarts on each note serial |
+| note on, faster than 3 a second | the reed | still strikes, but keeps its heavier outline through the beats instead of going light and heavy again, so nothing flashes more than 3 times a second | — |
 | note on | Outline's shaft | rises by the voice's Outline envelope (5 ms attack, held while the note is) × amount | — |
 | held | shafts 0–2 | follow their sources, low-passed at 3 Hz and snapped to whole pixels. A fast source holds its shaft near the mean, and the pick shows the speed instead. Shafts 0 and 2 update on even frames, 1 and 3 on odd ones | as long as any note is held |
 | held | warps and eyes | a pinned warp follows the highest of its shafts; each eye rides its own shaft | with the shafts |

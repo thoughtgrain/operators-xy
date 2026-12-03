@@ -11,26 +11,27 @@
 
 namespace loom {
 namespace {
-// Release as a duration, from the same curve the voice uses: 10 ms x 400^x
+// Release as a duration, from the same curve the voice uses: 10 ms x 400^x. Never more than four characters, so it
+// fits the value cell at 20 px when page 2 is on the bar: "10ms" to "99ms", then "0.1s" to "4.0s".
 inline void release_caption(char* out, opxy::u32 cap, opxy::i32 word)
 {
-    const opxy::i32 x = word < 0 ? 0 : word >> 16;                   // 0..32767
-    // ms = 10 x 2^(8.644 x), by whole and half octaves: plenty for a caption
-    opxy::u32 ms = 10;
-    opxy::i32 halves = (x * 17) >> 15;                               // 8.644 octaves in about 17 half-octaves
-    for (; halves >= 2; halves -= 2) ms <<= 1;
-    if (halves) ms = (ms * 181) >> 7;                                // x sqrt 2
+    const opxy::u32 x = word < 0 ? 0 : static_cast<opxy::u32>(word) >> 16;   // 0..32767
+    const opxy::u32 oct = (x * 35405u) >> 11;                             // log2(400) x x/32768, Q16: 0..8.644 octaves
+    const opxy::u32 f = oct & 0xffff;                                     // 2^f ~ 1 + f (0.6565 + 0.3435 f)
+    const opxy::u32 mant = 65536 + ((f * ((43024 + ((f * 22512) >> 16)))) >> 16);   // Q16
+    const opxy::u32 ms_q4 = ((10u << 4) << (oct >> 16)) * (mant >> 4) >> 12;       // ms in Q4
     opxy::u32 n = 0;
     auto put = [&](char c) { if (n + 1 < cap) out[n++] = c; };
-    if (ms < 1000) {
-        if (ms >= 100) put(static_cast<char>('0' + ms / 100));
-        if (ms >= 10) put(static_cast<char>('0' + ms / 10 % 10));
+    if (ms_q4 < (995u << 4) / 10) {                                       // under 99.5 ms: whole milliseconds
+        const opxy::u32 ms = (ms_q4 + 8) >> 4;
+        put(static_cast<char>('0' + ms / 10));
         put(static_cast<char>('0' + ms % 10));
         put('m'); put('s');
-    } else {
-        put(static_cast<char>('0' + ms / 1000));
+    } else {                                                              // tenths of a second
+        const opxy::u32 tenths = (ms_q4 + 800) / 1600;
+        put(static_cast<char>('0' + tenths / 10));
         put('.');
-        put(static_cast<char>('0' + ms / 100 % 10));
+        put(static_cast<char>('0' + tenths % 10));
         put('s');
     }
     out[n] = 0;

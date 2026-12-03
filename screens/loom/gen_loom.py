@@ -114,6 +114,12 @@ def pick_curve(k, s):
     return corners
 
 
+def release_caption(x):
+    """Release as display.cpp writes it, on the voice's curve (10 ms x 400^x), never more than four characters"""
+    ms = 10 * 400 ** x
+    return f'{ms:.0f}ms' if ms < 99.5 else f'{ms / 1000:.1f}s'
+
+
 def make_state(c, pins=None, note=False, t=0.6):
     """the drawing's state for controls c (eight, 0..1) and pins (four sets of destination indices) at time t"""
     pins = pins or [set(), set(), set(), set()]
@@ -202,8 +208,7 @@ def write_frames():
             old.unlink()
         def put(name, c, note=False, pins=None):
             st = make_state(c, pins, note)
-            ms = 10 * 400 ** c[7]          # Release's caption, on the voice's curve (the pass helper prints 200ms)
-            cap = f'{ms:.0f}ms' if ms < 1000 else f'{ms / 1000:.1f}s'
+            cap = release_caption(c[7])    # the pass helper prints 200ms whatever Release is
             (out / f'{name}.svg').write_text(draw(view, st).svg(st).replace('>200ms<', f'>{cap}<'))
         put('rest', DEFAULTS)
         put('playing', DEFAULTS, note=True)

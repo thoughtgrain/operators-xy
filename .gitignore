@@ -3,3 +3,4 @@ local/
 __pycache__/
 *.pyc
 .DS_Store
+screens/*/preview/*-2x.mp4

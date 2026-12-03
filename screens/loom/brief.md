@@ -68,7 +68,7 @@ Integer conversion (e.g. OP-1 0..32767 from the top 15 bits of Q31): …
 | 5 | speed 1 | 0.02–20 Hz | amount | 50 | 0 / 50 / 100 | 38 | yes |
 | 6 | speed 2 | 0.02–20 Hz | amount | 60 | 0 / 50 / 100 | 38 | yes |
 | 7 | rnd rate | 0.1–30 Hz | amount | 45 | 0 / 50 / 100 | 38 | yes |
-| 8 | release | 10 ms–4 s | time | 200ms | 10ms / 200ms / 4.0s | 64 | no at 20 px; on page 2 it shows at 13 px (≈ 42) |
+| 8 | release | 10 ms–4 s | time | 0.2s | 10ms / 0.2s / 4.0s | 51 | yes: never more than four characters (under 100 ms as `NNms`, from 100 ms as `N.Ns`). It was `200ms` (64 px) until the video showed it clipping on page 2 |
 | S1–4 | pins 1 … pins out | 128 patterns | name | off | off / cut1 / lomdhi | up to 90 | no at 20 px for 6–7 characters: **pending device** in the real font |
 | S5–8 | shape, spread, ripple, echo | 0–100 | amount | 30 / 20 / 0 / 0 | 0 / 50 / 100 | 38 | yes |
 
@@ -76,10 +76,6 @@ Width estimate: characters × 0.64 × 20. Measured in Univers Next Pro Light: pe
 
 Page 1 (played most): the four amounts · Page 2: the four speeds · Shift: pins (page 1), tone (page 2) · Repeated
 controls: none.
-
-Width estimate: characters × 0.64 × 20. Measured in Univers Next Pro Light: yes / pending device.
-
-Page 1 (played most): … · Page 2: … · Repeated controls: …
 
 ## 2 · Listen and rank
 
