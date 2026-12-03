@@ -842,9 +842,9 @@
     "display": {
       "stateBytes": 24,
       "stateAlignment": 4,
-      "paths": 2,
+      "paths": 4,
       "points": 64,
-      "nodes": 10,
+      "nodes": 58,
       "texts": 16,
       "palette": 16
     }

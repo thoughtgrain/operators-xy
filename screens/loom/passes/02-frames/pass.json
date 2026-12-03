@@ -3,7 +3,7 @@
   "category": "engine",
   "kind": "frames",
   "number": 2,
-  "state": "ready_for_pick",
+  "state": "selected",
   "created": "2026-12-02T14:18:30",
   "focus": null,
   "subject": {
@@ -145,7 +145,13 @@
     "problems": [],
     "checked": "2026-12-02T14:20:44"
   },
-  "selection": null,
+  "selection": {
+    "variant": "v4",
+    "reason": "Owner took v1 (plan) and v4 (low, down the shed) forward, asked for less clutter, then picked the shed view: warps, one bar per shaft, a thin reed and four picks; every control clears its floor at 1:1.",
+    "chosenBy": "owner",
+    "at": "2026-12-02T20:35:55",
+    "frame": "screens/loom/passes/02-frames/v4/rest.svg"
+  },
   "preview": {
     "mode": "after-pick",
     "steps": [],
