@@ -65,23 +65,15 @@ def lifts(s):
 
 
 def scene(s):
-    """the loom as primitives: (kind, world points, role)"""
+    """the loom as primitives: (kind, world points, role). Kept to what plays: warps, four shafts as single bars, the
+    fell, one bar for the batten and the four picks. No frame, rails, posts or beams; a still loom is a few quiet lines."""
     L = lifts(s)
     prims = []
-    # breast beam (under the cloth, which runs over it) and back beam
-    prims.append(('body', [(-W - 1.4, -0.05, -0.55), (W + 1.4, -0.05, -0.55), (W + 1.4, -1.1, -0.55), (-W - 1.4, -1.1, -0.55)], 'beam'))
-    r = 0.45
-    prims.append(('body', [(-W - 1.4, r, BACK - r), (W + 1.4, r, BACK - r), (W + 1.4, r, BACK + r), (-W - 1.4, r, BACK + r)], 'beam'))
-    prims.append(('body', [(-W - 1.4, r, BACK - r), (W + 1.4, r, BACK - r), (W + 1.4, -r, BACK - r), (-W - 1.4, -r, BACK - r)], 'beam'))
-    for x in (-W - 1.6, W + 1.6):
-        prims.append(('line', [(x, -0.6, -0.4), (x, -0.6, BACK)], 'rail'))
-    # the cloth woven so far: its edges, the fell, and four picks, one per source
-    for x in (-W - 0.3, W + 0.3):
-        prims.append(('line', [(x, 0.0, -0.3), (x, 0.0, FELL)], 'cloth'))
+    # the cloth woven so far: the fell and four picks, one per source
     prims.append(('line', [(-W - 0.3, 0.0, FELL), (W + 0.3, 0.0, FELL)], 'fell'))
     for k in range(4):
-        z0 = 0.15 + 0.55 * k
-        amp = 0.2 + 0.32 * s['amt'][k]          # a weave at every amount, so the speeds always show
+        z0 = 0.35 + 0.55 * k
+        amp = 0.15 + 0.33 * s['amt'][k]         # a faint weave at amount 0, so a speed is still readable
         pts = []
         for i in range(61):
             x = -W + 2 * W * i / 60
@@ -92,21 +84,15 @@ def scene(s):
             else:
                 v = subject_pass.source_shape(k, s, u)
             pts.append((x, 0.0, z0 + amp * v))
-        prims.append(('line', pts, 'pick0' if k == 0 else 'pick'))
-    # the batten: swings from FELL + 1.4 to the fell on a note
-    zb = FELL + 0.25 + 1.15 * (1 - s['beat'])
-    for y0, y1 in ((1.9, 1.55), (-0.3, -0.6)):
-        prims.append(('body', [(-W - 1.0, y0, zb), (W + 1.0, y0, zb), (W + 1.0, y1, zb), (-W - 1.0, y1, zb)], 'batten'))
-    for x in (-W - 1.0, W + 1.0):
-        prims.append(('line', [(x, -0.6, zb), (x, 1.9, zb)], 'post'))
-    # shafts
+        prims.append(('line', pts, 'pick_on' if s['amt'][k] > 0 else 'pick'))
+    # the batten: one thin frame, the reed, swinging to the fell on a note
+    zb = FELL + 0.3 + 2.4 * (1 - s['beat'])
+    prims.append(('body', [(-W - 0.8, 0.7, zb), (W + 0.8, 0.7, zb), (W + 0.8, 0.15, zb), (-W - 0.8, 0.15, zb)],
+                  'batten_on' if s['beat'] > 0 else 'batten'))
+    # shafts: one bar each, at the height their source lifts them
     for k in range(4):
-        z, y = SHAFT_Z[k], L[k]
-        for yy in (y + 2.4, y - 1.6):
-            prims.append(('body', [(-W - 0.9, yy + 0.18, z), (W + 0.9, yy + 0.18, z), (W + 0.9, yy - 0.18, z), (-W - 0.9, yy - 0.18, z)],
-                          'shaft0' if k == 0 else 'shaft'))
-        for x in (-W - 0.9, W + 0.9):
-            prims.append(('line', [(x, y - 1.6, z), (x, y + 2.4, z)], 'post'))
+        prims.append(('line', [(-W - 0.6, L[k] + 1.2, SHAFT_Z[k]), (W + 0.6, L[k] + 1.2, SHAFT_Z[k])],
+                      'shaft_on' if s['amt'][k] > 0 else 'shaft'))
     # warps, and an eye on every shaft a warp is pinned to
     for i, x in enumerate(WARPS):
         best = None
@@ -114,24 +100,25 @@ def scene(s):
             if i in s['pins'][k] and (best is None or L[k] > L[best]):
                 best = k
         if best is not None and L[best] > 0:
-            zk, y = SHAFT_Z[best], L[best]
+            zk, y = SHAFT_Z[best], L[best] + 1.2
             prims.append(('line', [(x, 0.0, FELL), (x, y, zk)], 'warp_up'))
             prims.append(('line', [(x, y, zk), (x, 0.0, BACK)], 'warp_up'))
         else:
             prims.append(('line', [(x, 0.0, FELL), (x, 0.0, BACK)], 'warp'))
         for k in range(4):
             if i in s['pins'][k]:
-                prims.append(('eye', [(x, L[k], SHAFT_Z[k])], 'eye_up' if k == best and L[k] > 0 else 'eye'))
+                prims.append(('eye', [(x, L[k] + 1.2, SHAFT_Z[k])], 'eye_up' if k == best and L[k] > 0 else 'eye'))
     return prims
 
 
 VIEWS = {
     # pass 02 v1: a steep plan from above the cloth, the shafts stacked across the width, LFO 1's shaft brightest
-    'plan': dict(P=lambda: frames_pass.parallel(0.0, math.radians(-72), 17.0, 240, 128, mid=4.3), bright='shaft0'),
+    'plan': dict(P=lambda: frames_pass.parallel(0.0, math.radians(-72), 17.0, 240, 128, mid=4.3), bright='warp_up'),
     # pass 02 v4: low and centred, from above the cloth down the shed; the lifted warps brightest
-    'shed': dict(P=lambda: frames_pass.perspective((0.0, 6.0, -5.0), (0.0, 0.0, 7.5), 215, 240, 120), bright='warp_up'),
+    'shed': dict(P=lambda: frames_pass.perspective((0.0, 6.5, -7.0), (0.0, 0.0, 7.0), 300, 240, 100), bright='warp_up'),
 }
-STYLE = dict(frames_pass.STYLE, batten=(1.5, G[5]), pick=(1.2, G[5]), pick0=(1.5, G[6]))
+STYLE = dict(frames_pass.STYLE, fell=(1.0, G[3]), batten=(1.0, G[4]), batten_on=(1.5, G[6]), pick=(1.0, G[3]), pick_on=(1.2, G[5]),
+             shaft=(1.0, G[2]), shaft_on=(1.2, G[4]), warp=(1.0, G[2]), shaft0=(1.5, G[7]))
 
 
 def draw(view, s):
