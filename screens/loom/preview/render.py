@@ -127,14 +127,8 @@ def notes_at(t):
 
 
 def page_at(t):
-    """0 on page 1, 1 on page 2, easing over 0.15 s at each press"""
-    p = 0.0
-    for i, tp in enumerate(PAGE_PRESSES):
-        if t >= tp:
-            x = min(1.0, (t - tp) / 0.15)
-            e = 1 - (1 - x) ** 3
-            p = (1 - e) * (i % 2) + e * ((i + 1) % 2)
-    return p
+    """the page the encoders are on: each press swaps the header's one row in a frame"""
+    return sum(1 for tp in PAGE_PRESSES if t >= tp) % 2
 
 
 def shift_at(t):
@@ -161,45 +155,6 @@ def write_score(path):
 
 
 # ---------------- frames ----------------
-G = gen_loom.G
-HDR = gen_loom.subject_pass.HDR
-
-
-def header(page, shift, g, shift_held):
-    """the two-page header: g 0 has page 1 on the bar, 1 page 2; Shift fills the edited row with its entries and
-    leaves the other empty, as display.cpp does"""
-    rel = gen_loom.release_caption(page[7])
-    titles = [['lfo 1', 'lfo 2', 'random', 'outline'], ['speed 1', 'speed 2', 'rnd rate', 'release']]
-    values = [[f'{round(a * 100)}' for a in page[:4]], [f'{round(a * 100)}' for a in page[4:7]] + [rel]]
-    edited = 1 if g >= 0.5 else 0
-    if shift_held:
-        stitles = [['pins 1', 'pins 2', 'pins rnd', 'pins out'], ['shape', 'spread', 'ripple', 'echo']]
-        svalues = [[PIN_LABELS[p] for p in shift[:4]], [f'{round(v * 100)}' for v in shift[4:]]]
-        for r in (0, 1):
-            titles[r] = stitles[r] if r == edited else [''] * 4
-            values[r] = svalues[r] if r == edited else [''] * 4
-    out = ['<g id="preview_header">']
-    for i in range(8):
-        out.append(f'<rect x="{60 * i}" y="0" width="60" height="20" fill="{HDR[i]}" stroke="none"/>')
-    for r in (0, 1):
-        # the rows swap places at the press, so they never cross; the size eases, the new row growing on the bar
-        grow = 1 - g if r == 0 else g              # 1: this row is fully the edited one
-        on_bar = 1.0 if r == edited else 0.0
-        ty = 33 + (10 - 33) * on_bar
-        vy = 33 + (17.44 - 33) * on_bar
-        vs = 13 + 7 * grow
-        for k in range(4):
-            bar_col = '#CBCBCB' if k < 2 else '#000000'
-            tc = bar_col if on_bar > 0.5 else '#5A5A5A'
-            vc = bar_col if on_bar > 0.5 else '#707070'
-            if titles[r][k]:
-                out.append(f'<text transform="matrix(1 0 0 1 {5 + 120 * k} {ty:.2f})" fill="{tc}" stroke="none" '
-                           f'font-family="UniversNextPro-Light" font-size="10px">{titles[r][k]}</text>')
-            if values[r][k]:
-                out.append(f'<text transform="matrix(1 0 0 1 {65 + 120 * k} {vy:.2f})" fill="{vc}" stroke="none" '
-                           f'font-family="UniversNextPro-Light" font-size="{vs:.1f}px">{values[r][k]}</text>')
-    out.append('</g>')
-    return out
 
 
 class Display:
@@ -254,11 +209,8 @@ def render_frames(out):
         t = i / FPS
         st, page, shift = disp.step(t, 1 / FPS)
         body = gen_loom.draw('shed', st)
-        svg = body.svg(st).split('\n')
-        a = svg.index('<g id="preview_header">')
-        b = svg.index('</g>', a)
-        svg[a:b + 1] = header(page, shift, page_at(t), shift_at(t))
-        (out / f'{i:05d}.svg').write_text('\n'.join(svg))
+        head = gen_loom.header(page, page_at(t), shift if shift_at(t) else None, PIN_LABELS)
+        (out / f'{i:05d}.svg').write_text(gen_loom.with_header(body.svg(st), head))
     return n
 
 

@@ -47,10 +47,10 @@ sources started at the first note. It reads like the sound without claiming to b
 
 ## Press
 
-An encoder press switches pages through `page_header.hpp`: the edited row grows to 20 px onto the bar and the other
-shrinks to 13 px grey over 0.15 s. Holding Shift swaps the edited row's titles and values for its Shift entries. On
-page 1 that's the four pin patterns, on page 2 the tone. The other row is left empty, so nothing stacks. The drawing
-doesn't move on a press or on Shift.
+The header is one row at the stock header's size and place, never stacked. An encoder press swaps its four titles
+and values to the other page in one frame. Holding Shift swaps them for that page's Shift entries: the four pin
+patterns on page 1, the tone on page 2. Letting go puts the page back. Only the header's texts change (8 texts and the
+4 header strings), and the drawing doesn't move on a press or on Shift.
 
 ## Gate
 

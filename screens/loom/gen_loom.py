@@ -120,6 +120,49 @@ def release_caption(x):
     return f'{ms:.0f}ms' if ms < 99.5 else f'{ms / 1000:.1f}s'
 
 
+# ---------------- the header: one row, swapped, never stacked ----------------
+PAGE_TITLES = [['lfo 1', 'lfo 2', 'random', 'outline'], ['speed 1', 'speed 2', 'rnd rate', 'release']]
+SHIFT_TITLES = [['pins 1', 'pins 2', 'pins rnd', 'pins out'], ['shape', 'spread', 'ripple', 'echo']]
+
+
+def header(page_values, line=0, shift=None, pin_labels=None):
+    """the stock-sized header in one row: the page the encoders are on, or with Shift held that page's Shift entries
+    (shift = the eight Shift values; pins as pattern indices, tone as 0..1). A press or Shift swaps the row's texts in
+    one frame; nothing is stacked under it."""
+    if shift is None:
+        titles = PAGE_TITLES[line]
+        vals = page_values[4 * line:4 * line + 4]
+        values = [f'{round(v * 100)}' for v in vals]
+        if line == 1:
+            values[3] = release_caption(page_values[7])
+    else:
+        titles = SHIFT_TITLES[line]
+        if line == 0:
+            values = [pin_labels[int(p)] if pin_labels else str(int(p)) for p in shift[:4]]
+        else:
+            values = [f'{round(v * 100)}' for v in shift[4:]]
+    out = ['<g id="preview_header">']
+    for i in range(8):
+        out.append(f'<rect x="{60 * i}" y="0" width="60" height="20" fill="{subject_pass.HDR[i]}" stroke="none"/>')
+    for k in range(4):
+        col = '#CBCBCB' if k < 2 else '#000000'
+        out.append(f'<text transform="matrix(1 0 0 1 {5 + 120 * k} 10)" fill="{col}" stroke="none" '
+                   f'font-family="UniversNextPro-Light" font-size="10px">{titles[k]}</text>')
+        out.append(f'<text transform="matrix(1 0 0 1 {65 + 120 * k} 17.44)" fill="{col}" stroke="none" '
+                   f'font-family="UniversNextPro-Light" font-size="20px">{values[k]}</text>')
+    out.append('</g>')
+    return out
+
+
+def with_header(svg_text, head):
+    """swap the pass helper's two-row header for `head`"""
+    lines = svg_text.split('\n')
+    a = lines.index('<g id="preview_header">')
+    b = lines.index('</g>', a)
+    lines[a:b + 1] = head
+    return '\n'.join(lines)
+
+
 def make_state(c, pins=None, note=False, t=0.6):
     """the drawing's state for controls c (eight, 0..1) and pins (four sets of destination indices) at time t"""
     pins = pins or [set(), set(), set(), set()]
@@ -182,22 +225,25 @@ def scene(s):
 
 VIEWS = {
     # pass 02 v4: low and centred, from above the cloth down the shed; the lifted warps brightest
-    'shed': dict(P=lambda: frames_pass.perspective((0.0, 6.5, -7.0), (0.0, 0.0, 7.0), 300, 240, 100), bright='warp_up'),
+    'shed': dict(P=lambda: frames_pass.perspective((0.0, 6.5, -7.0), (0.0, 0.0, 7.0), 320, 240, 88), bright='warp_up'),
 }
 STYLE = dict(frames_pass.STYLE, fell=(1.0, G[3]), batten=(1.0, G[4]), batten_on=(1.5, G[6]), pick=(1.0, G[3]), pick_on=(1.2, G[5]),
              shaft=(1.0, G[2]), shaft_on=(1.2, G[4]), warp=(1.0, G[2]), shaft0=(1.5, G[7]))
 
+BOX = (1.0, 22.0, 479.0, 218.0)    # the drawing's area: the one-row header ends at y 20
+
 
 def draw(view, s):
     cfg = VIEWS[view]
-    saved = frames_pass.scene, frames_pass.STYLE, frames_pass.VARIANTS
+    saved = frames_pass.scene, frames_pass.STYLE, frames_pass.VARIANTS, frames_pass.BOX
+    frames_pass.BOX = BOX
     frames_pass.scene = scene
     frames_pass.STYLE = STYLE
     frames_pass.VARIANTS = dict(frames_pass.VARIANTS, **{view: cfg})
     try:
         return frames_pass.draw(view, s)
     finally:
-        frames_pass.scene, frames_pass.STYLE, frames_pass.VARIANTS = saved
+        frames_pass.scene, frames_pass.STYLE, frames_pass.VARIANTS, frames_pass.BOX = saved
 
 
 def write_frames():
@@ -208,8 +254,8 @@ def write_frames():
             old.unlink()
         def put(name, c, note=False, pins=None):
             st = make_state(c, pins, note)
-            cap = release_caption(c[7])    # the pass helper prints 200ms whatever Release is
-            (out / f'{name}.svg').write_text(draw(view, st).svg(st).replace('>200ms<', f'>{cap}<'))
+            line = 1 if name.startswith(('c5', 'c6', 'c7', 'c8')) else 0   # the page that control is on
+            (out / f'{name}.svg').write_text(with_header(draw(view, st).svg(st), header(c, line)))
         put('rest', DEFAULTS)
         put('playing', DEFAULTS, note=True)
         for n in range(8):

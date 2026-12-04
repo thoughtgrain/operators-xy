@@ -77,6 +77,13 @@ Width estimate: characters × 0.64 × 20. Measured in Univers Next Pro Light: pe
 Page 1 (played most): the four amounts · Page 2: the four speeds · Shift: pins (page 1), tone (page 2) · Repeated
 controls: none.
 
+**Header: one row, never stacked.** operator-design's rule for this screen is no stacked headers. The header is the
+stock one-row header, showing the page the encoders are on; a press swaps its texts to the other page and Shift swaps
+them for that page's Shift entries, each in one frame. This departs from open-xy's two-page header (`page_header.hpp`,
+`docs/ux.md` "Show both pages in place"), which keeps the other page small and grey under the bar. Doing without it
+costs a glance at the other page's values; it gives the loom the band from y 20 to 38 and keeps the OP-XY's one header.
+Frames are linted without `--two-page`, and perceptibility measures from y 20.
+
 ## 2 · Listen and rank
 
 Scored from the DSP and the simulated demo; the owner to confirm by ear.
@@ -158,7 +165,7 @@ Notes on the map:
             "paths": 4, "points": 64, "nodes": 58, "texts": 16, "palette": 16}
 ```
 
-Node map (handoff has the detail): 0–3 picks · 4–11 the two-page header's eight bars · 12–39 warps (warp *i* is
+Node map (handoff has the detail): 0–3 picks · 4–11 the header bar's eight steps (placed once, never moved) · 12–39 warps (warp *i* is
 node 12+2*i* from the fell to its shaft and 13+2*i* from the shaft to the back beam) · 40–43 shafts · 44 reed · 45 fell
 · 46–57 eyes (four sources × at most three pins each). `stateBytes` is filled in when `display.cpp` is written and its
 `DisplayState` is measured.

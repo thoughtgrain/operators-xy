@@ -1,9 +1,10 @@
 // Loom's page, for now: the two-page header with Loom's own titles and captions, and the scaffold's placeholder
 // artwork below it. The screen itself is designed separately (operator-design's protocol, screens/loom/).
 //
-// Shift replaces the header, as the OP-XY does and operator-design's guidelines ask: while it's held, the page
-// the encoders are on shows its Shift entries in one row (the four pin patterns on page 1, the tone on page 2) and
-// the other row is left empty, rather than open-xy's stacked Shift rows.
+// The header is one row, never stacked, as operator-design's guidelines ask: the page the encoders are on, at the
+// stock header's size and place. A press swaps the row's texts to the other page in one frame, and Shift swaps them
+// for that page's Shift entries (the four pin patterns on page 1, the tone on page 2). open-xy's page_header would
+// show the other page small and grey under the bar, and stack both Shift rows; Loom doesn't call it.
 // Copyright (c) 2026 briannhinton. MIT.
 #include "display.h"
 #include "pins.h"
@@ -37,6 +38,22 @@ inline void release_caption(char* out, opxy::u32 cap, opxy::i32 word)
     out[n] = 0;
 }
 
+// One header row in the two-page header's artwork: the eight bar nodes stay put at the top, the bright title and
+// value slots (0..3, 4..7) carry the row, and the grey slots (8..15) stay empty.
+inline void one_row_header(Frame& frame, opxy::u32 first_node, const char* const (&titles)[4],
+                           const char (&values)[4][opxy::draw::header_capacity])
+{
+    using namespace opxy::draw;
+    for (opxy::u32 i = 0; i < page_header_nodes; ++i) place(frame, first_node + i, i * 60 * unit, 0, unit, 0, keep);
+    for (opxy::u32 col = 0; col < 4; ++col) {
+        text(frame, col, (5 + 120 * col) * unit, 10 * unit, unit, titles[col]);
+        text(frame, 4 + col, (65 + 120 * col) * unit, 17818, unit, values[col]);
+        text(frame, 8 + col, (5 + 120 * col) * unit, 33 * unit, unit, "");
+        text(frame, 12 + col, (65 + 120 * col) * unit, 33 * unit, unit, "");
+        header(frame, col, values[col]);
+    }
+}
+
 inline opxy::u32 pattern_of(opxy::i32 word)
 {
     const opxy::u32 c = ((static_cast<opxy::u32>(word < 0 ? 0 : word) >> 16) * PATTERNS) >> 15;
@@ -56,30 +73,29 @@ inline void display_reset(DisplayState& state) { state.phase = 0; state.header.r
 inline void display(DisplayState& state, const opxy::draw::Input& input, Frame& frame)
 {
     using namespace opxy::draw;
-    static const char* const page_titles[8] = {"lfo 1", "lfo 2", "random", "outline", "speed 1", "speed 2", "rnd rate", "release"};
-    static const char* const shift_titles[8] = {"pins 1", "pins 2", "pins rnd", "pins out", "shape", "spread", "ripple", "echo"};
+    static const char* const page_titles[2][4] = {{"lfo 1", "lfo 2", "random", "outline"},
+                                                  {"speed 1", "speed 2", "rnd rate", "release"}};
+    static const char* const shift_titles[2][4] = {{"pins 1", "pins 2", "pins rnd", "pins out"},
+                                                   {"shape", "spread", "ripple", "echo"}};
     const ShiftRow& row = shift_row(input);
-
-    const char* titles[8];
-    char values[8][header_capacity];
-    for (opxy::u32 i = 0; i < 8; ++i) {
-        titles[i] = page_titles[i];
-        if (i == 7) release_caption(values[i], header_capacity, input.slots[i]);
-        else header_amount(values[i], header_capacity, input.slots[i]);
-    }
-    if (row.held) {   // Shift swaps the page the encoders are on for its Shift entries; the other row stays empty
-        for (opxy::u32 i = 0; i < 8; ++i) {
-            const bool here = i / 4 == row.line;
-            titles[i] = here ? shift_titles[i] : "";
-            if (!here) values[i][0] = 0;
-            else if (i < 4) copy(values[i], header_capacity, PIN_LABEL[pattern_of(row.values[i])]);
-            else header_amount(values[i], header_capacity, row.values[i]);
+    // the page the encoders are on: page 2 when any encoder shows its alternate (slots 4..7)
+    opxy::u32 page = 0;
+    for (opxy::u32 col = 0; col < 4; ++col)
+        if (input.shown[col] >= 4) page = 1;
+    if (row.held) page = row.line;
+    char values[4][header_capacity];
+    for (opxy::u32 col = 0; col < 4; ++col) {
+        const opxy::u32 i = 4 * page + col;
+        if (row.held) {
+            if (page == 0) copy(values[col], header_capacity, PIN_LABEL[pattern_of(row.values[i])]);
+            else header_amount(values[col], header_capacity, row.values[i]);
+        } else if (i == 7) {
+            release_caption(values[col], header_capacity, input.slots[i]);
+        } else {
+            header_amount(values[col], header_capacity, input.slots[i]);
         }
     }
-    const opxy::u8 slots[2][4] = {{0, 1, 2, 3}, {4, 5, 6, 7}};
-    const char* const (&t)[8] = reinterpret_cast<const char* const (&)[8]>(titles);
-    page_header(state.header, input, frame, t, values, 2, slots);
-
+    one_row_header(frame, 2, row.held ? shift_titles[page] : page_titles[page], values);
     // placeholder artwork until the screen is designed: two still squares
     for (opxy::u32 p = 0; p < Frame::path_count; ++p) {
         Frame::path_type& path = frame.paths[p];

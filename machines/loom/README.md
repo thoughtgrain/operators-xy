@@ -140,6 +140,8 @@ Device: pending. No hardware CPU record yet.
 
 ## Screen
 
-The page draws the two-page header with Loom's names and values. While Shift is held, the header swaps to that page's
-Shift entries in one row, and the other row stays empty. The artwork below it is still the scaffold's placeholder.
+The header is one row, like the stock one: the page the encoders are on. A press swaps it to the other page and Shift
+swaps it to that page's Shift entries, so nothing ever stacks. open-xy's `page_header.hpp` shows the other page small
+and grey under the bar; I don't call it, because operator-design's rule is one header. The artwork below it is still
+the scaffold's placeholder.
 The real screen is the next step, designed through operator-design's protocol into `screens/loom/`.

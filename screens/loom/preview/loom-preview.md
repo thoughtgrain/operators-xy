@@ -26,10 +26,10 @@ both videos with the label in their metadata. The frames and the sound both come
 | Time | What happens | What you hear |
 | --- | --- | --- |
 | 0–1.5 s | rest: defaults, no notes. Nothing moves | silence |
-| 1.6–4.6 s | Shift held on page 1. The header swaps to the four pin entries in one row, with the other row empty. Each encoder turns through the patterns: Pins 1 to `cut1`, Pins 2 to `vol`, Pins Rnd to `arp`, Pins Out to `high`. An eye appears on each pinned warp | silence (no notes yet) |
+| 1.6–4.6 s | Shift held on page 1. The header's one row swaps to the four pin entries. Each encoder turns through the patterns: Pins 1 to `cut1`, Pins 2 to `vol`, Pins Rnd to `arp`, Pins Out to `high`. An eye appears on each pinned warp | silence (no notes yet) |
 | 5 s on | a chord every second, held 0.85 s. The reed strikes the fell on each | the chords |
 | 5.5–12.7 s | LFO 1, LFO 2, Random and Outline in turn go 0 → 100 → 50 and stay at 50. Each pick grows. While a chord sounds, each shaft rises and falls with its source and carries its pinned warp | filter 1 sweeping, the level pulsing, the oscillators taking turns, the octave-up oscillator swelling on each chord |
-| 12.9 s | press: page 2 onto the bar | — |
+| 12.9 s | press: the header swaps to page 2 | — |
 | 13.2–21.2 s | Speed 1, Speed 2, Rnd Rate and Release in turn go default → 100 → 0 → default. The picks tighten and loosen; Outline's swell stretches with Release | each source speeding up and slowing down; the high oscillator's tail lengthening |
 | 21.3 s | press: back to page 1 | — |
 | 21.7–24.4 s | a short note, then one long hold and its release. The shafts sway while it's held and settle to their mean pose after. Outline's shaft falls over Release | the hold and its tail |
