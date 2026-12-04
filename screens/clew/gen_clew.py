@@ -7,7 +7,7 @@ The design is authored the way the device will draw it, so the frames here becom
 redrawing:
 
   paths 0..3   the wave, one mutable outline per column (32 samples along it, 32 back 1 px below: a closed ribbon)
-  nodes 4..11  the SDK's two-page header bar
+  nodes 4..11  the header bar (one row, never stacked)
   treads       4 steps x 10 flat cells, then each step's rippling tail in 2-cell segments that continue the flat line
                (same weight and grey) and grow out of it: a node per reach (2, 4, 6, 8 cells), segment, height (3) and
                phase (3); a tail shows its segments (one
@@ -308,8 +308,7 @@ def frame_svg(c, page=0, shift=False, lv=None, phase=0.0, sway=0.0):
          '<g id="preview_header">']
     for i in range(8):
         o.append(f'<path id="{PREFIX}_node_{N_HDR + i}" transform="matrix(1 0 0 1 {60 * i} 0)" d="M 0 0 L 60 0 L 60 20 L 0 20 Z" fill="{G[i]}" stroke="{G[i]}" stroke-width="0.5"/>')
-    top = range(4, 8) if page else range(4)
-    low = range(4) if page else range(4, 8)
+    top = range(4, 8) if page else range(4)      # one row, never stacked: a press or Shift swaps its texts
     for k, i in enumerate(top):
         col = '#CBCBCB' if k < 2 else '#000000'
         name, val = NAMES[i], vals[i]
@@ -318,9 +317,6 @@ def frame_svg(c, page=0, shift=False, lv=None, phase=0.0, sway=0.0):
         if name:
             o.append(f'<text transform="matrix(1 0 0 1 {5 + 120 * k} 10)" fill="{col}" stroke="none" font-family="UniversNextPro-Light" font-size="10px">{name}</text>')
             o.append(f'<text transform="matrix(1 0 0 1 {65 + 120 * k} 17.44)" fill="{col}" stroke="none" font-family="UniversNextPro-Light" font-size="20px">{val}</text>')
-    for k, i in enumerate([] if shift else low):                  # Shift swaps the header: no second row under it
-        o.append(f'<text transform="matrix(1 0 0 1 {5 + 120 * k} 33)" fill="#5A5A5A" stroke="none" font-family="UniversNextPro-Light" font-size="10px">{NAMES[i]}</text>')
-        o.append(f'<text transform="matrix(1 0 0 1 {65 + 120 * k} 33)" fill="#707070" stroke="none" font-family="UniversNextPro-Light" font-size="13px">{vals[i]}</text>')
     o.append('</g>')
     o.append(f'<path d="M 6 205.5 L 474 205.5 L 474 206.5 L 6 206.5 Z" fill="{G[2]}" stroke="{G[2]}" stroke-width="0.3"/>')   # the floor, static
     # treads: every variant of every cell is a node; the one shown sits on the tread, the rest park off screen

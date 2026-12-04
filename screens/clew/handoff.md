@@ -47,7 +47,7 @@ Until it lands, `sim/scope.cpp` writes the same peaks from the engine code on a 
 | index | part | driven by |
 | --- | --- | --- |
 | paths 0–3 | the wave, one per column; path 0 carries the playing's swell | what's sounding, Squeeze, Tone, Attack |
-| 4–11 | header bars | `page_header()` |
+| 4–11 | header bars | placed once at y 0 (one-row header, below) |
 | 12–51 | the flat line: step k, cell j at `12 + k·10 + j` | Squeeze, the gain reduction and ducking, Space, the room, Tone, Motion, Attack, Order |
 | 52–411 | the tails: step k, reach i, segment s, height h, phase p at `52 + k·90 + ((SEG_AT[i] + s)·3 + h − 1)·3 + p` | Space, the room, Tone, the phase, Order |
 | 412–441 | riser segments: riser r, segment s at `412 + r·10 + s` | follows the steps |
@@ -127,13 +127,16 @@ Riser segments carry their own `#969696`; the floor (x 6–474, y 205.5–206.5,
 
 ## Text slots
 
-0–15 are the two-page header's (`page_header()`). Captions: amounts with `header_amount`; Echo as the division name
+The header is one row, never stacked (operator-design's rule): the page the encoders are on, at the stock header's
+size and place. Don't call `page_header()`, which keeps the other page small and grey under the bar. Draw the row
+yourself in the two-page header's artwork: the eight bar nodes (4–11) placed once at y 0, text slots 0–3 for the
+titles and 4–7 for the values (the bright set), and 8–15 left empty. A press swaps the row's texts to the other page
+in one frame. Captions: amounts with `header_amount`; Echo as the division name
 (`1/32 3/64 1/16 3/32 1/8 3/16 1/4 1/2`, `off` at 0); Tone signed; Attack in ms with one decimal (`0.5·60^a`). While
 Shift is held (`draw::shift_row(input).held`), Shift replaces the header (operator-design `constraints.md`, Shift in
 the header; `shift_policy` is `replace`): one row, the four slots showing the Shift controls, `order` and `comp` /
-`fx` in the first and the other three empty, and no second row under it (frame `shift-order-fx.svg`). Draw that row
-yourself in place of the page's titles and values rather than passing the Shift row to `page_header`, which would
-stack it. Release puts the two-page header back. Only the header's texts and bars change, in one frame; nothing
+`fx` in the first and the other three empty (frame `shift-order-fx.svg`). It goes in the
+same one row, in place of the page's titles and values. Release puts the page back. Only the header's texts and bars change, in one frame; nothing
 below it moves.
 
 ## `DisplayState` (64 bytes)
@@ -164,4 +167,4 @@ one shown) per segment, not a node per cell.
 
 - **Pending SDK:** the levels on the page.
 - **Pending device:** photos at rest, playing and Echo, Space and Blend at 100; the redraw cost while playing; seams where risers meet
-  steps; header captions in Univers Next Pro Light (`3/64`, `30.0`, `comp`); the Shift header (Order alone, no second row).
+  steps; header captions in Univers Next Pro Light (`3/64`, `30.0`, `comp`); the one-row header and its Shift swap (Order alone).
